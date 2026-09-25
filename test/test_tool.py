@@ -265,6 +265,28 @@ def test_tool_response_file_nested(tmp_path):
     assert cc.opt == OptLevel.O3
 
 
+def test_tool_response_file_multiple(tmp_path):
+    response_file1 = (tmp_path / "args1").resolve()
+    response_file1.write_text("-one -uno")
+    response_file2 = (tmp_path / "args2").resolve()
+    response_file2.write_text("-two")
+
+    cc = tool.CC(["-a", f"@{response_file1}", "-b", f"@{response_file2}", "-c"])
+    assert cc.canonicalized_args == ["-a", "-one", "-uno", "-b", "-two", "-c"]
+
+
+def test_tool_response_file_multiple_nested(tmp_path):
+    response_file1 = (tmp_path / "args1").resolve()
+    response_file1.write_text("-a @args2 -b @args3 -c")
+    response_file2 = (tmp_path / "args2").resolve()
+    response_file2.write_text("-one -uno")
+    response_file3 = (tmp_path / "args3").resolve()
+    response_file3.write_text("-two")
+
+    cc = tool.CC([f"@{response_file1}"])
+    assert cc.canonicalized_args == ["-a", "-one", "-uno", "-b", "-two", "-c"]
+
+
 def test_tool_response_file_invalid_file():
     cc = tool.CC(["@/this/file/does/not/exist"])
 

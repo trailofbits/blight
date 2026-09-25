@@ -524,18 +524,18 @@ class ResponseFileMixin:
             # TODO(ww): Instead of returning empty here, maybe return `@response_file`?
             return []
 
-        args = shlex.split(response_file.read_text())
-        response_files = [(idx, arg) for (idx, arg) in enumerate(args) if arg.startswith("@")]
-        for idx, nested_rf in response_files:
-            args = util.insert_items_at_idx(
-                args,
-                idx,
-                self._expand_response_file(
-                    Path(nested_rf[1:]), response_file.parent.resolve(), level + 1
-                ),
-            )
+        expanded_args = []
+        for arg in shlex.split(response_file.read_text()):
+            if arg.startswith("@"):
+                expanded_args.extend(
+                    self._expand_response_file(
+                        Path(arg[1:]), response_file.parent.resolve(), level + 1
+                    )
+                )
+            else:
+                expanded_args.append(arg)
 
-        return args
+        return expanded_args
 
     @property
     def canonicalized_args(self) -> List[str]:
@@ -549,21 +549,17 @@ class ResponseFileMixin:
         # with a `self: CanonicalizedArgsProtocol` hint, but that causes other problems
         # related to mypy's ability to see `_expand_response_file`.
 
-        response_files = [
-            (idx, arg)
-            for (idx, arg) in enumerate(super().canonicalized_args)  # type: ignore
-            if arg.startswith("@")
-        ]
-        expanded_args = super().canonicalized_args  # type: ignore
-        for idx, response_file in response_files:
-            expanded_args = util.insert_items_at_idx(
-                expanded_args,
-                idx,
-                self._expand_response_file(Path(response_file[1:]), self.cwd, 0),  # type: ignore
-            )
+        expanded_args: List[str] = []
+        for arg in super().canonicalized_args:  # type: ignore
+            if arg.startswith("@"):
+                expanded_args.extend(
+                    self._expand_response_file(Path(arg[1:]), self.cwd, 0)  # type: ignore
+                )
+            else:
+                expanded_args.append(arg)
 
         self._canonicalized_args = expanded_args
-        return self._canonicalized_args  # type: ignore[no-any-return]
+        return self._canonicalized_args
 
 
 class DefinesMixin:
