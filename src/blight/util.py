@@ -177,33 +177,6 @@ def ritem_prefix(items: Sequence[str], prefix: str) -> str | None:
     return None
 
 
-def insert_items_at_idx(parent_items: Sequence[Any], idx: int, items: Sequence[Any]) -> list[Any]:
-    """
-    Inserts `items` at `idx` in `parent_items`.
-
-    Args:
-        parent_items (sequence of any): The parent sequence to insert within
-        idx (int): The index to insert at
-        items (sequence of any): The items to insert
-
-    Returns:
-        A new list containing both the parent and inserted items
-    """
-
-    def _insert_items_at_idx(
-        parent_items: Sequence[Any], idx: int, items: Sequence[Any]
-    ) -> Iterator[Any]:
-        for pidx, item in enumerate(parent_items):
-            if pidx != idx:
-                print(item)
-                yield item
-            else:
-                for item in items:
-                    yield item
-
-    return list(_insert_items_at_idx(parent_items, idx, items))
-
-
 @contextlib.contextmanager
 def flock_append(filename: os.PathLike) -> Iterator[IO]:
     """
