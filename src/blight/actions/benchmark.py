@@ -5,7 +5,7 @@ The `Benchmark` action.
 import time
 from pathlib import Path
 
-from pydantic import BaseModel
+from pydantic.v1 import BaseModel
 
 from blight.action import Action
 from blight.tool import Tool

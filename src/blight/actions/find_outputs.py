@@ -9,7 +9,7 @@ import shutil
 from pathlib import Path
 from typing import List, Optional
 
-from pydantic import BaseModel
+from pydantic.v1 import BaseModel
 
 from blight.action import Action
 from blight.constants import OUTPUT_SUFFIX_KIND_MAP, OUTPUT_SUFFIX_PATTERN_MAP
@@ -46,7 +46,7 @@ class Output(BaseModel):
     choose to rename or relocate any outputs produced by individual tools.
     """
 
-    store_path: Optional[Path]
+    store_path: Optional[Path] = None
     """
     An optional stable path to the output, as preserved by the `FindOutputs` action.
 
@@ -54,7 +54,7 @@ class Output(BaseModel):
     `FindOutputs` configuration **and** the tool actually produces the expected output.
     """
 
-    content_hash: Optional[str]
+    content_hash: Optional[str] = None
     """
     A SHA256 hash of the output's content.
 

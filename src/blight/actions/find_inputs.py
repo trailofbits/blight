@@ -5,7 +5,7 @@ The `FindInputs` action.
 from pathlib import Path
 from typing import List, Optional
 
-from pydantic import BaseModel
+from pydantic.v1 import BaseModel
 
 from blight.action import Action
 from blight.constants import INPUT_SUFFIX_KIND_MAP
@@ -40,7 +40,7 @@ class Input(BaseModel):
     choose to rename or relocate any inputs consumed by individual tools.
     """
 
-    store_path: Optional[Path]
+    store_path: Optional[Path] = None
     """
     An optional stable path to the input, as preserved by the `FindInputs` action.
 
@@ -48,7 +48,7 @@ class Input(BaseModel):
     `FindInputs` configuration **and** the tool actually consumes the expected input.
     """
 
-    content_hash: Optional[str]
+    content_hash: Optional[str] = None
     """
     A SHA256 hash of the input's content.
 
