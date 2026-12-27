@@ -21,7 +21,7 @@ lint:
     - git-diff-check
     - markdownlint@0.34.0
     - gitleaks@8.16.3
-    - actionlint@1.6.24
+    - actionlint@1.7.12
     - taplo@0.7.0
 runtimes:
   enabled:
