@@ -15,7 +15,7 @@ classifiers = [
   "Intended Audience :: Developers",
   "Topic :: Software Development :: Build Tools",
 ]
-dependencies = ["click >= 7.1,< 9.0", "pydantic ~= 1.7"]
+dependencies = ["click >= 7.1,< 9.0", "pydantic >= 1.10.17,< 3.0"]
 requires-python = ">=3.8"
 
 [project.optional-dependencies]
